@@ -35,7 +35,7 @@ void analyze_array(float arr[], int size) {
 }
 
 int main() {
-    setlocale(LC_ALL, "Russian");
+    setlocale(LC_ALL, "RUS");
 
     float arr[SIZE];
 
