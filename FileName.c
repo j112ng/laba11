@@ -1,45 +1,49 @@
-п»ї#define _CRT_SECURE_NO_WARNINGS
-
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
+#include <stdlib.h>
 #include <locale.h>
 
-#define N 10
+#define MAX_SIZE 100
 
 int main() {
     setlocale(LC_ALL, "RUS");
 
-    float A[N];
-    float sum = 0.0;
-    float average = 0.0;
+    int n;
+    printf("Введите количество элементов массива (от 1 до %d): ", MAX_SIZE);
+    scanf("%d", &n);
 
-
-    printf("Р’РІРµРґРёС‚Рµ %d РІРµС‰РµСЃС‚РІРµРЅРЅС‹С… С‡РёСЃРµР»:\n", N);
-    for (int i = 0; i < N; i++) {
-        printf("A[%d] = ", i);
-        scanf("%f", &A[i]);
+    if (n <= 0 || n > MAX_SIZE) {
+        printf("Ошибка: неверный размер массива.\n");
+        return 1;
     }
 
+    int arr[MAX_SIZE];
 
-    for (int i = 0; i < N; i++) {
-        sum += A[i];
+    printf("Введите %d целых чисел (положительных, отрицательных или нулей):\n", n);
+    for (int i = 0; i < n; i++) {
+        printf("Элемент [%d]: ", i);
+        scanf("%d", &arr[i]);
     }
-    average = sum / N;
 
-    
-        printf("\n-------------------------------------------------------\n");
-    printf("| РРЅРґРµРєСЃ | РСЃС…РѕРґРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ | РќРѕРІРѕРµ (Р±РµР· РґСЂРѕР±РЅРѕР№ С‡Р°СЃС‚Рё) |\n");
-    printf("-------------------------------------------------------\n");
-
-    for (int i = 0; i < N; i++) {
-       
-        int new_value = (int)A[i];
-
-        printf("| %6d | %17.2f | %25d |\n", i, A[i], new_value);
+    int last_zero_index = -1;
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == 0) {
+            last_zero_index = i;
+        }
     }
-    printf("-------------------------------------------------------\n");
 
-   
-    printf("\nРЎСЂРµРґРЅРµРµ Р°СЂРёС„РјРµС‚РёС‡РµСЃРєРѕРµ СЌР»РµРјРµРЅС‚РѕРІ: %.2f\n", average);
+    if (last_zero_index == -1) {
+        printf("\nВ массиве нет нулевых элементов.\n");
+    }
+    else {
+        int sum = 0;
+        for (int i = last_zero_index + 1; i < n; i++) {
+            sum += abs(arr[i]);
+        }
+
+        printf("\nПоследний нулевой элемент находится по индексу: %d\n", last_zero_index);
+        printf("Сумма модулей элементов после него: %d\n", sum);
+    }
 
     return 0;
 }
